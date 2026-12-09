@@ -31,9 +31,16 @@ const Navbar = () => {
         {/* Brand Logo */}
         <Link to="/" className="group flex items-center gap-2.5">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/20 border border-indigo-500/40 flex items-center justify-center shadow-inner shadow-indigo-500/20 group-hover:border-indigo-400 transition-all">
-            <span className="text-lg font-bold text-indigo-400 group-hover:scale-110 transition-transform">
-              ⚔
-            </span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              fill="currentColor"
+              className="text-indigo-400 group-hover:text-cyan-300 group-hover:scale-110 transition-all"
+              viewBox="0 0 16 16"
+            >
+              <path d="M10.478 1.647a.5.5 0 1 0-.956-.294l-4 13a.5.5 0 0 0 .956.294zM4.854 4.146a.5.5 0 0 1 0 .708L1.707 8l3.147 3.146a.5.5 0 0 1-.708.708l-3.5-3.5a.5.5 0 0 1 0-.708l3.5-3.5a.5.5 0 0 1 .708 0m6.292 0a.5.5 0 0 0 0 .708L14.293 8l-3.147 3.146a.5.5 0 0 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0" />
+            </svg>
           </div>
           <div className="flex items-center gap-2">
             <span className="text-lg font-extrabold tracking-tight bg-gradient-to-r from-white via-gray-100 to-indigo-300 bg-clip-text text-transparent">
