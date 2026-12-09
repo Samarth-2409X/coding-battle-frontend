@@ -4,51 +4,55 @@
 
 @layer base {
   body {
-    @apply bg-gray-950 text-gray-100 font-sans;
-  }
-
-  * {
-    @apply box-border;
-  }
-
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  ::-webkit-scrollbar-track {
-    @apply bg-gray-900;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    @apply bg-gray-700 rounded-full;
+    @apply bg-[#07090f] text-gray-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200;
   }
 }
 
 @layer components {
   .card {
-    @apply bg-gray-900 border border-gray-800 rounded-xl p-6;
-  }
-
-  .input-base {
-    @apply w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5
-           text-gray-100 placeholder-gray-500
-           focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500
-           transition-colors;
+    @apply bg-[#0d111a]/90 border border-gray-800 rounded-2xl p-6 shadow-lg;
   }
 
   .btn-primary {
-    @apply bg-indigo-600 hover:bg-indigo-500 text-white font-medium
-           px-4 py-2.5 rounded-lg transition-colors disabled:opacity-50
-           disabled:cursor-not-allowed;
+    @apply bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-4 py-2 rounded-lg transition;
   }
 
-  .btn-secondary {
-    @apply bg-gray-800 hover:bg-gray-700 text-gray-200 font-medium
-           px-4 py-2.5 rounded-lg border border-gray-700 transition-colors;
+  .input-base {
+    @apply w-full bg-gray-900 border border-gray-700 rounded-lg px-3.5 py-2.5 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-indigo-500;
   }
+}
 
-  .btn-danger {
-    @apply bg-red-600 hover:bg-red-500 text-white font-medium
-           px-4 py-2.5 rounded-lg transition-colors;
-  }
+/* Subtle engineering grid background */
+.bg-dev-grid {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+}
+
+/* Blinking code editor cursor */
+@keyframes blink-cursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.animate-cursor {
+  animation: blink-cursor 1s infinite;
+}
+
+/* Gentle floating motion for badges */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+/* Subtle pulse glow */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.85; }
+}
+.animate-glow {
+  animation: pulse-glow 5s ease-in-out infinite;
 }

@@ -14,65 +14,131 @@ const Navbar = () => {
     navigate('/login')
   }
 
+  const navItems = [
+    { path: '/problems', label: 'Problems' },
+    { path: '/battle/create', label: 'Battle', live: true },
+    { path: '/leaderboard', label: 'Leaderboard' },
+  ]
+
   const isActive = (path: string) =>
-    location.pathname === path
-      ? 'text-indigo-400'
-      : 'text-gray-400 hover:text-gray-100'
+    path === '/battle/create'
+      ? location.pathname.startsWith('/battle')
+      : location.pathname.startsWith(path)
 
   return (
-    <nav className="bg-gray-900 border-b border-gray-800 sticky top-0 z-40">
-      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-
-        
-        <Link to="/" className="flex items-center gap-2">
-          <span className="text-xl font-bold text-indigo-400">⚔</span>
-          <span className="text-lg font-bold text-white">CodeBattle</span>
+    <nav className="sticky top-0 z-40 bg-[#07090f]/80 backdrop-blur-xl border-b border-gray-800/80">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        {/* Brand Logo */}
+        <Link to="/" className="group flex items-center gap-2.5">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/20 border border-indigo-500/40 flex items-center justify-center shadow-inner shadow-indigo-500/20 group-hover:border-indigo-400 transition-all">
+            <span className="text-lg font-bold text-indigo-400 group-hover:scale-110 transition-transform">
+              ⚔
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-lg font-extrabold tracking-tight bg-gradient-to-r from-white via-gray-100 to-indigo-300 bg-clip-text text-transparent">
+              CodeClash
+            </span>
+            <span className="hidden sm:inline-block text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/25">
+              ARENA
+            </span>
+          </div>
         </Link>
 
-        
+        {/* Center Segmented Navigation Pill */}
         {isLoggedIn && (
-          <div className="hidden md:flex items-center gap-6 text-sm font-medium">
-            <Link to="/problems" className={`transition-colors ${isActive('/problems')}`}>
-              Problems
-            </Link>
-            <Link to="/battle/create" className={`transition-colors ${isActive('/battle/create')}`}>
-              Battle
-            </Link>
-            <Link to="/leaderboard" className={`transition-colors ${isActive('/leaderboard')}`}>
-              Leaderboard
-            </Link>
+          <div className="hidden md:flex items-center gap-1 p-1 rounded-xl bg-gray-900/90 border border-gray-800/90">
+            {navItems.map((item) => {
+              const active = isActive(item.path)
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2 ${
+                    active
+                      ? 'bg-indigo-600/20 text-white border border-indigo-500/40 shadow-sm shadow-indigo-500/10'
+                      : 'text-gray-400 hover:text-gray-100 hover:bg-gray-800/60 border border-transparent'
+                  }`}
+                >
+                  {item.live && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  )}
+                  <span>{item.label}</span>
+                </Link>
+              )
+            })}
           </div>
         )}
 
-        
+        {/* Right Actions */}
         <div className="flex items-center gap-3">
           {isLoggedIn ? (
             <>
               <Link
                 to="/profile"
-                className="flex items-center gap-2 text-sm text-gray-300 hover:text-white transition-colors"
+                className="group flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full bg-gray-900/90 hover:bg-gray-800/90 border border-gray-800 hover:border-indigo-500/40 transition-all"
               >
-                <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-sm">
+                <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold text-xs shadow-md shadow-indigo-500/20">
                   {user?.username?.charAt(0).toUpperCase()}
                 </div>
-                <span className="hidden md:block">{user?.username}</span>
+                <span className="hidden sm:block text-sm font-medium text-gray-200 group-hover:text-white">
+                  {user?.username}
+                </span>
+                <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                  {user?.stats?.rating ?? 1000} ELO
+                </span>
               </Link>
-              <Button variant="ghost" onClick={handleLogout} className="text-sm">
+
+              <Button
+                variant="ghost"
+                onClick={handleLogout}
+                className="text-xs text-gray-400 hover:text-rose-300 hover:bg-rose-950/30 border border-transparent hover:border-rose-500/30 px-3 py-1.5 rounded-lg transition-all"
+              >
                 Logout
               </Button>
             </>
           ) : (
             <>
               <Link to="/login">
-                <Button variant="ghost">Login</Button>
+                <Button variant="ghost" className="text-sm">
+                  Login
+                </Button>
               </Link>
               <Link to="/register">
-                <Button variant="primary">Register</Button>
+                <Button
+                  variant="primary"
+                  className="text-sm shadow-lg shadow-indigo-600/25"
+                >
+                  Register
+                </Button>
               </Link>
             </>
           )}
         </div>
       </div>
+
+      {/* Mobile Navigation Strip */}
+      {isLoggedIn && (
+        <div className="flex md:hidden items-center justify-around border-t border-gray-800/80 bg-[#07090f]/95 px-2 py-1.5 text-xs font-medium">
+          {navItems.map((item) => {
+            const active = isActive(item.path)
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`px-3 py-1 rounded-md flex items-center gap-1.5 ${
+                  active ? 'bg-indigo-600/20 text-indigo-300' : 'text-gray-400'
+                }`}
+              >
+                {item.live && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                )}
+                <span>{item.label}</span>
+              </Link>
+            )
+          })}
+        </div>
+      )}
     </nav>
   )
 }
