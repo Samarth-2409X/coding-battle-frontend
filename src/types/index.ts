@@ -15,7 +15,6 @@ export interface IUser {
   createdAt: string
 }
 
-
 export type Difficulty = 'easy' | 'medium' | 'hard'
 
 export interface IExample {
@@ -50,7 +49,6 @@ export interface IProblem {
   isActive: boolean
   createdAt: string
 }
-
 
 export type BattleStatus = 'waiting' | 'countdown' | 'active' | 'finished'
 export type Language = 'javascript' | 'python' | 'cpp' | 'java'
@@ -87,13 +85,20 @@ export interface IBattleRoom {
   createdAt: string
 }
 
-
 export interface ITestResult {
   testCaseIndex: number
   passed: boolean
   input: string
   expectedOutput: string
   actualOutput: string
+  executionTime?: number
+}
+
+export interface IRunResult {
+  status: SubmissionStatus
+  testResults: ITestResult[]
+  passedTestCases: number
+  totalTestCases: number
   executionTime?: number
 }
 
@@ -112,13 +117,11 @@ export interface ISubmission {
   createdAt: string
 }
 
-
 export interface ApiResponse<T> {
   success: boolean
   message?: string
   data?: T
 }
-
 
 export interface AuthResponse {
   token: string
