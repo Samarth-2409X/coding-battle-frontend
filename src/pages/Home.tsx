@@ -57,293 +57,442 @@ const Home = () => {
     Math.round((visibleLines / DEMO_CODE_LINES.length) * 100)
   )
 
+  const stats = user?.stats
+  const rating = stats?.rating ?? 1000
+  const wins = stats?.wins ?? 0
+  const totalBattles = stats?.totalBattles ?? 0
+  const winRate =
+    totalBattles > 0 ? `${Math.round((wins / totalBattles) * 100)}%` : '—'
+
   return (
-    <div className="min-h-screen bg-[#07090f] bg-dev-grid relative overflow-hidden">
-      {/* Ambient Radial Glows */}
-      <div className="pointer-events-none absolute -top-32 left-1/4 w-[500px] h-[500px] rounded-full bg-indigo-600/15 blur-[130px]" />
-      <div className="pointer-events-none absolute top-48 right-1/4 w-[420px] h-[420px] rounded-full bg-cyan-500/10 blur-[120px]" />
+    <div className="min-h-screen bg-[#FFFFFF] text-[#0F172A]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        {/* LOGGED-IN DASHBOARD OVERVIEW */}
+        {isLoggedIn && (
+          <section className="pt-8 sm:pt-10">
+            <div className="rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] p-5 sm:p-7">
+              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                <div className="space-y-1.5">
+                  <div className="inline-flex items-center gap-2 text-xs font-mono font-medium text-[#15803D] bg-[#F0FDF4] border border-[#BBF7D0] px-2.5 py-0.5 rounded-md">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
+                    <span>ARENA DASHBOARD</span>
+                  </div>
+                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
+                    Welcome back,{' '}
+                    <span className="text-[#15803D]">{user?.username}</span>
+                  </h2>
+                  <p className="text-sm text-[#475569]">
+                    Jump straight into a 1v1 duel or sharpen your skills on DSA problems.
+                  </p>
+                </div>
 
-      {/* HERO SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-20 lg:pt-20 lg:pb-24 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-12 items-center">
-          {/* Left Side: Headline + Actions */}
-          <div className="lg:col-span-6 text-left space-y-6">
-            <div className="inline-flex items-center gap-2.5 bg-indigo-950/70 border border-indigo-500/30 text-indigo-300 text-xs font-mono px-3.5 py-1.5 rounded-full">
-              <span className="w-2 h-2 bg-emerald-400 rounded-full animate-ping" />
-              <span>REAL-TIME 1V1 CODING ARENA</span>
-            </div>
-
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1] tracking-tight">
-              Compete. Code.{' '}
-              <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent">
-                Conquer.
-              </span>
-            </h1>
-
-            <p className="text-base sm:text-lg text-gray-400 max-w-xl leading-relaxed">
-              Challenge developers to live 1v1 algorithmic duels. Write C++,
-              Python, Java, or JavaScript in an embedded Monaco editor, pass
-              every test case first, and climb the ELO leaderboard.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              {isLoggedIn ? (
-                <>
+                <div className="flex flex-wrap items-center gap-3">
                   <Link to="/battle/create">
                     <Button
                       variant="primary"
-                      className="px-7 py-3 text-base shadow-lg shadow-indigo-600/25 transition-transform hover:-translate-y-0.5"
+                      className="px-5 py-2.5 text-sm !bg-[#15803D] hover:!bg-[#166534] !text-white"
                     >
-                      ⚔️ Start Battle
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        className="w-4 h-4"
+                      >
+                        <path d="M11.983 1.907a.75.75 0 0 0-1.292-.657l-8.5 9.5A.75.75 0 0 0 2.75 12h6.572l-1.305 6.093a.75.75 0 0 0 1.292.657l8.5-9.5A.75.75 0 0 0 17.25 8h-6.572l1.305-6.093Z" />
+                      </svg>
+                      New Battle
                     </Button>
                   </Link>
                   <Link to="/problems">
                     <Button
                       variant="secondary"
-                      className="px-7 py-3 text-base transition-transform hover:-translate-y-0.5"
+                      className="px-5 py-2.5 text-sm !bg-white hover:!bg-[#F1F5F9] !text-[#0F172A] !border-[#E5E7EB]"
                     >
                       Practice (20)
                     </Button>
                   </Link>
-                </>
-              ) : (
-                <>
-                  <Link to="/register">
+                  <Link to="/leaderboard">
                     <Button
-                      variant="primary"
-                      className="px-7 py-3 text-base shadow-lg shadow-indigo-600/25 transition-transform hover:-translate-y-0.5"
+                      variant="ghost"
+                      className="px-4 py-2.5 text-sm !text-[#475569] hover:!text-[#0F172A] hover:!bg-white border border-[#E5E7EB]"
                     >
-                      Get Started →
+                      Leaderboard →
                     </Button>
                   </Link>
-                  <Link to="/login">
-                    <Button
-                      variant="secondary"
-                      className="px-7 py-3 text-base transition-transform hover:-translate-y-0.5"
-                    >
-                      Login
-                    </Button>
-                  </Link>
-                </>
-              )}
-            </div>
-
-            {/* Supported Languages & ELO Strip */}
-            <div className="pt-3 flex flex-wrap items-center gap-2 text-xs font-mono text-gray-500">
-              {['C++17', 'Python 3', 'Java 13', 'JavaScript'].map((lang) => (
-                <span
-                  key={lang}
-                  className="px-2.5 py-1 rounded bg-gray-900/90 border border-gray-800 text-gray-400"
-                >
-                  {lang}
-                </span>
-              ))}
-              <span className="pl-1 text-indigo-400/80">• +25 / -15 ELO</span>
-            </div>
-          </div>
-
-          {/* Right Side: Live Animated 1v1 Duel Terminal */}
-          <div className="lg:col-span-6 relative">
-            {/* Floating Room / Verdict Pill */}
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gray-900/95 border border-emerald-500/30 shadow-xl absolute -top-4 -right-2 z-20 animate-float">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span className="text-xs font-mono text-emerald-300 font-semibold">
-                {simPhase === 'won' ? 'ACCEPTED • 8 ms' : 'ROOM #X7K9P2'}
-              </span>
-            </div>
-
-            <div className="rounded-2xl bg-[#0d111a]/95 border border-gray-800 shadow-2xl shadow-black/70 overflow-hidden">
-              {/* Editor Window Header */}
-              <div className="px-4 py-3 bg-[#121725] border-b border-gray-800 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-rose-500/80" />
-                  <span className="w-3 h-3 rounded-full bg-amber-500/80" />
-                  <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
-                  <span className="ml-2 text-xs font-mono text-gray-400">
-                    TwoSum.cpp — Live 1v1 Match
-                  </span>
-                </div>
-                <span className="text-xs font-mono px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-                  29:41
-                </span>
-              </div>
-
-              {/* Live Player vs Opponent Progress Bars */}
-              <div className="px-4 py-2.5 bg-gray-900/70 border-b border-gray-800/80 grid grid-cols-2 gap-4 text-xs">
-                <div>
-                  <div className="flex justify-between mb-1">
-                    <span className="font-semibold text-indigo-300">
-                      {user?.username || 'You'} (C++)
-                    </span>
-                    <span className="font-mono text-emerald-400">
-                      {simPhase === 'won' ? '5/5 Passed' : `${myProgress}%`}
-                    </span>
-                  </div>
-                  <div className="h-1.5 rounded-full bg-gray-800 overflow-hidden">
-                    <div
-                      className="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 transition-all duration-500"
-                      style={{ width: `${myProgress}%` }}
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex justify-between mb-1">
-                    <span className="font-semibold text-gray-400">
-                      Opponent (Python)
-                    </span>
-                    <span className="font-mono text-gray-500">
-                      {opponentProgress}%
-                    </span>
-                  </div>
-                  <div className="h-1.5 rounded-full bg-gray-800 overflow-hidden">
-                    <div
-                      className="h-full bg-amber-500/70 transition-all duration-500"
-                      style={{ width: `${opponentProgress}%` }}
-                    />
-                  </div>
                 </div>
               </div>
 
-              {/* Animated C++ Code Area */}
-              <div className="p-4 font-mono text-xs sm:text-[13px] leading-6 min-h-[290px] bg-[#0a0d14]">
-                {DEMO_CODE_LINES.slice(0, visibleLines).map((line, idx) => (
-                  <div key={idx} className="flex">
-                    <span className="w-7 text-gray-600 select-none text-right pr-3">
-                      {idx + 1}
-                    </span>
-                    <span className="text-gray-200 whitespace-pre">
-                      {line}
-                      {idx === visibleLines - 1 && simPhase === 'coding' && (
-                        <span className="inline-block w-2 h-4 ml-0.5 bg-indigo-400 align-middle animate-cursor" />
-                      )}
-                    </span>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-6">
+                {[
+                  {
+                    label: 'ELO Rating',
+                    value: rating,
+                    sub: '+25 / -15 per match',
+                    accent: 'text-[#15803D]',
+                  },
+                  {
+                    label: 'Victories',
+                    value: wins,
+                    sub: '1v1 arena wins',
+                    accent: 'text-[#16A34A]',
+                  },
+                  {
+                    label: 'Total Battles',
+                    value: totalBattles,
+                    sub: 'Completed duels',
+                    accent: 'text-[#0F172A]',
+                  },
+                  {
+                    label: 'Win Rate',
+                    value: winRate,
+                    sub: 'All-time accuracy',
+                    accent: 'text-[#0F172A]',
+                  },
+                ].map((metric) => (
+                  <div
+                    key={metric.label}
+                    className="rounded-lg bg-white border border-[#E5E7EB] p-4 hover:border-[#16A34A]/50 transition-colors"
+                  >
+                    <p className="text-xs font-medium text-[#64748B]">
+                      {metric.label}
+                    </p>
+                    <p
+                      className={`mt-1.5 text-2xl sm:text-3xl font-bold font-mono tabular-nums ${metric.accent}`}
+                    >
+                      {metric.value}
+                    </p>
+                    <p className="mt-1 text-[11px] font-mono text-[#64748B]">
+                      {metric.sub}
+                    </p>
                   </div>
                 ))}
               </div>
+            </div>
+          </section>
+        )}
 
-              {/* Simulated Judge0 Execution Bar */}
-              <div className="px-4 py-3 bg-[#121725] border-t border-gray-800 flex items-center justify-between text-xs font-mono">
-                {simPhase === 'coding' && (
-                  <span className="text-gray-400">
-                    ● Coding in Monaco Editor...
-                  </span>
-                )}
-                {simPhase === 'running' && (
-                  <span className="text-amber-300 animate-pulse">
-                    ⚡ Judge0 executing 5/5 test cases...
-                  </span>
-                )}
-                {simPhase === 'won' && (
-                  <div className="flex items-center justify-between w-full">
-                    <span className="text-emerald-400 font-bold">
-                      ✓ Accepted (5/5) • Victory!
-                    </span>
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                      +25 ELO
-                    </span>
-                  </div>
+        {/* HERO SECTION */}
+        <section
+          className={`${
+            isLoggedIn
+              ? 'pt-12 pb-16 lg:pt-14 lg:pb-20'
+              : 'pt-14 pb-20 lg:pt-20 lg:pb-24'
+          }`}
+        >
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Side: Headline + Actions */}
+            <div className="lg:col-span-6 text-left space-y-6">
+              <div className="inline-flex items-center gap-2 bg-[#F0FDF4] border border-[#BBF7D0] text-[#15803D] text-xs font-mono font-medium px-3 py-1 rounded-md">
+                <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
+                <span>REAL-TIME 1V1 CODING ARENA</span>
+              </div>
+
+              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-[#0F172A] leading-[1.08] tracking-tight">
+                Compete. Code.{' '}
+                <span className="text-[#15803D]">Conquer.</span>
+              </h1>
+
+              <p className="text-base sm:text-lg text-[#475569] max-w-xl leading-relaxed">
+                Challenge developers to live 1v1 algorithmic duels. Write C++,
+                Python, Java, or JavaScript in an embedded Monaco editor, pass
+                every test case first, and climb the ELO leaderboard.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3.5 pt-1">
+                {isLoggedIn ? (
+                  <>
+                    <Link to="/battle/create">
+                      <Button
+                        variant="primary"
+                        className="px-6 py-3 text-base !bg-[#15803D] hover:!bg-[#166534] !text-white"
+                      >
+                        Start Battle →
+                      </Button>
+                    </Link>
+                    <Link to="/problems">
+                      <Button
+                        variant="secondary"
+                        className="px-6 py-3 text-base !bg-white hover:!bg-[#F8FAFC] !text-[#0F172A] !border-[#E5E7EB]"
+                      >
+                        Browse Problems
+                      </Button>
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <Link to="/register">
+                      <Button
+                        variant="primary"
+                        className="px-6 py-3 text-base !bg-[#15803D] hover:!bg-[#166534] !text-white"
+                      >
+                        Get Started →
+                      </Button>
+                    </Link>
+                    <Link to="/login">
+                      <Button
+                        variant="secondary"
+                        className="px-6 py-3 text-base !bg-white hover:!bg-[#F8FAFC] !text-[#0F172A] !border-[#E5E7EB]"
+                      >
+                        Login
+                      </Button>
+                    </Link>
+                  </>
                 )}
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* STATS STRIP */}
-      <section className="border-y border-gray-800 bg-gray-900/60 backdrop-blur-sm">
-        <div className="max-w-5xl mx-auto px-4 py-8 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
-          {[
-            { value: '1v1', label: 'Battle Mode' },
-            { value: '20', label: 'DSA Problems' },
-            { value: '100', label: 'Test Cases' },
-            { value: 'Live', label: 'Socket.io Sync' },
-          ].map((stat) => (
-            <div key={stat.label}>
-              <p className="text-3xl font-bold font-mono text-indigo-400">
-                {stat.value}
-              </p>
-              <p className="text-xs uppercase tracking-wider text-gray-400 mt-1">
-                {stat.label}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* HOW IT WORKS */}
-      <section className="max-w-5xl mx-auto px-4 py-20">
-        <div className="text-center mb-12">
-          <span className="text-xs font-mono uppercase tracking-widest text-indigo-400">
-            Arena Flow
-          </span>
-          <h2 className="text-3xl font-bold text-white mt-2">How it works</h2>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-6">
-          {[
-            {
-              step: '01',
-              tag: 'ROOM CODE',
-              title: 'Create a room',
-              desc: 'Create a battle room and share the 6-character code with your opponent.',
-            },
-            {
-              step: '02',
-              tag: 'COUNTDOWN',
-              title: 'Both players ready',
-              desc: 'Once both players join and click ready, a problem is revealed to both.',
-            },
-            {
-              step: '03',
-              tag: 'JUDGE0 API',
-              title: 'First to solve wins',
-              desc: 'Write your solution, submit it, and if all test cases pass — you win!',
-            },
-          ].map((item) => (
-            <div
-              key={item.step}
-              className="card group border-gray-800 hover:border-indigo-500/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-950/30"
-            >
-              <div className="flex items-center justify-between mb-4">
-                <p className="text-4xl font-black font-mono text-gray-800 group-hover:text-indigo-400 transition-colors">
-                  {item.step}
-                </p>
-                <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-gray-900 border border-gray-800 text-gray-400 group-hover:text-indigo-300 group-hover:border-indigo-500/30 transition-colors">
-                  {item.tag}
+              {/* Supported Languages & ELO Strip */}
+              <div className="pt-2 flex flex-wrap items-center gap-2 text-xs font-mono">
+                {['C++17', 'Python 3', 'Java 13', 'JavaScript'].map((lang) => (
+                  <span
+                    key={lang}
+                    className="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-[#E5E7EB] text-[#334155]"
+                  >
+                    {lang}
+                  </span>
+                ))}
+                <span className="px-2.5 py-1 rounded-md bg-[#F0FDF4] border border-[#BBF7D0] text-[#15803D] font-medium">
+                  +25 / -15 ELO
                 </span>
               </div>
-              <h3 className="font-semibold text-gray-100 mb-2">{item.title}</h3>
-              <p className="text-sm text-gray-400">{item.desc}</p>
             </div>
-          ))}
-        </div>
-      </section>
 
-      {/* LOGGED-IN CTA CARD */}
-      {isLoggedIn && (
-        <section className="max-w-5xl mx-auto px-4 pb-20">
-          <div className="card text-center bg-gradient-to-r from-indigo-950/60 via-indigo-900/25 to-cyan-950/40 border-indigo-700/50 py-10">
-            <h3 className="text-2xl font-bold text-white mb-2">
-              Ready to battle, {user?.username}?
-            </h3>
-            <p className="text-gray-300 mb-6 text-sm">
-              Your current rating:{' '}
-              <span className="text-indigo-400 font-mono font-bold">
-                {user?.stats.rating}
-              </span>
-            </p>
-            <Link to="/battle/create">
-              <Button
-                variant="primary"
-                className="px-8 py-3 shadow-lg shadow-indigo-600/25"
-              >
-                Find a Battle →
-              </Button>
-            </Link>
+            {/* Right Side: Live Animated 1v1 Duel Terminal */}
+            <div className="lg:col-span-6">
+              <div className="rounded-xl bg-white border border-[#E5E7EB] shadow-sm overflow-hidden">
+                {/* Editor Window Header */}
+                <div className="px-4 py-3 bg-[#F8FAFC] border-b border-[#E5E7EB] flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#16A34A]" />
+                    <span className="ml-1.5 text-xs font-mono text-[#334155] truncate">
+                      TwoSum.cpp — Live 1v1 Match
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span
+                      className={`hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono font-medium px-2 py-0.5 rounded border ${
+                        simPhase === 'won'
+                          ? 'bg-[#F0FDF4] text-[#15803D] border-[#BBF7D0]'
+                          : 'bg-white text-[#475569] border-[#E5E7EB]'
+                      }`}
+                    >
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${
+                          simPhase === 'won' ? 'bg-[#16A34A]' : 'bg-[#64748B]'
+                        }`}
+                      />
+                      {simPhase === 'won' ? 'ACCEPTED • 8 ms' : 'ROOM #X7K9P2'}
+                    </span>
+                    <span className="text-xs font-mono tabular-nums px-2 py-0.5 rounded bg-white text-[#0F172A] border border-[#E5E7EB]">
+                      29:41
+                    </span>
+                  </div>
+                </div>
+
+                {/* Live Player vs Opponent Progress Bars */}
+                <div className="px-4 py-3 bg-white border-b border-[#E5E7EB] grid grid-cols-2 gap-4 text-xs">
+                  <div>
+                    <div className="flex justify-between mb-1.5">
+                      <span className="font-semibold text-[#0F172A] truncate pr-2">
+                        {user?.username || 'You'} (C++)
+                      </span>
+                      <span className="font-mono tabular-nums text-[#15803D] font-semibold shrink-0">
+                        {simPhase === 'won' ? '5/5 Passed' : `${myProgress}%`}
+                      </span>
+                    </div>
+                    <div className="h-1.5 rounded-full bg-[#E2E8F0] overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-[#16A34A] transition-all duration-500"
+                        style={{ width: `${myProgress}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex justify-between mb-1.5">
+                      <span className="font-semibold text-[#475569] truncate pr-2">
+                        Opponent (Python)
+                      </span>
+                      <span className="font-mono tabular-nums text-[#64748B] shrink-0">
+                        {opponentProgress}%
+                      </span>
+                    </div>
+                    <div className="h-1.5 rounded-full bg-[#E2E8F0] overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-[#64748B] transition-all duration-500"
+                        style={{ width: `${opponentProgress}%` }}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Animated C++ Code Area */}
+                <div className="p-4 font-mono text-xs sm:text-[13px] leading-6 min-h-[290px] bg-[#F9FAFB]">
+                  {DEMO_CODE_LINES.slice(0, visibleLines).map((line, idx) => {
+                    const isActiveLine =
+                      idx === visibleLines - 1 && simPhase === 'coding'
+                    return (
+                      <div
+                        key={idx}
+                        className={`flex ${
+                          isActiveLine
+                            ? 'bg-[#F0FDF4] -mx-4 px-4 border-l-2 border-[#16A34A]'
+                            : ''
+                        }`}
+                      >
+                        <span className="w-7 text-[#94A3B8] select-none text-right pr-3 shrink-0">
+                          {idx + 1}
+                        </span>
+                        <span className="text-[#0F172A] whitespace-pre">
+                          {line}
+                          {isActiveLine && (
+                            <span className="inline-block w-2 h-4 ml-0.5 bg-[#15803D] align-middle animate-cursor" />
+                          )}
+                        </span>
+                      </div>
+                    )
+                  })}
+                </div>
+
+                {/* Simulated Judge0 Execution Bar */}
+                <div className="px-4 py-3 bg-[#F8FAFC] border-t border-[#E5E7EB] flex items-center justify-between text-xs font-mono">
+                  {simPhase === 'coding' && (
+                    <span className="text-[#475569] flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
+                      Coding in Monaco Editor...
+                    </span>
+                  )}
+                  {simPhase === 'running' && (
+                    <span className="text-[#B45309] font-medium">
+                      Running 5/5 test cases via Judge0...
+                    </span>
+                  )}
+                  {simPhase === 'won' && (
+                    <div className="flex items-center justify-between w-full">
+                      <span className="text-[#15803D] font-semibold">
+                        ✓ Accepted (5/5) • Victory!
+                      </span>
+                      <span className="px-2 py-0.5 rounded bg-[#F0FDF4] text-[#15803D] border border-[#BBF7D0] font-semibold">
+                        +25 ELO
+                      </span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
           </div>
         </section>
-      )}
+
+        {/* PLATFORM STATS BAR */}
+        <section className="pb-16">
+          <div className="rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E5E7EB]">
+            {[
+              { value: '1v1', label: 'Battle Mode', detail: 'Head-to-head rooms' },
+              { value: '20', label: 'DSA Problems', detail: 'Easy to Hard tiers' },
+              { value: '100', label: 'Test Cases', detail: 'Automated Judge0 runs' },
+              { value: 'Live', label: 'Socket.io Sync', detail: 'Instant match state' },
+            ].map((stat) => (
+              <div key={stat.label} className="p-6 text-center sm:text-left">
+                <p className="text-xs font-mono uppercase tracking-wider text-[#64748B]">
+                  {stat.label}
+                </p>
+                <p className="mt-2 text-3xl font-bold font-mono tabular-nums text-[#0F172A]">
+                  {stat.value}
+                </p>
+                <p className="mt-1 text-xs text-[#64748B]">{stat.detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* HOW IT WORKS */}
+        <section className="pb-20">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#15803D]">
+                Arena Flow
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1 tracking-tight">
+                How it works
+              </h2>
+            </div>
+            <p className="text-sm text-[#475569] max-w-md">
+              From room creation to final verdict in three streamlined steps.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-5">
+            {[
+              {
+                step: '01',
+                tag: 'ROOM CODE',
+                title: 'Create a room',
+                desc: 'Create a battle room and share the 6-character code with your opponent.',
+              },
+              {
+                step: '02',
+                tag: 'COUNTDOWN',
+                title: 'Both players ready',
+                desc: 'Once both players join and click ready, a problem is revealed to both.',
+              },
+              {
+                step: '03',
+                tag: 'JUDGE0 API',
+                title: 'First to solve wins',
+                desc: 'Write your solution, submit it, and if all test cases pass — you win!',
+              },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="group rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] p-6 hover:bg-white hover:border-[#16A34A] transition-colors"
+              >
+                <div className="flex items-center justify-between mb-5">
+                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#F0FDF4] border border-[#BBF7D0] font-mono font-bold text-sm text-[#15803D]">
+                    {item.step}
+                  </span>
+                  <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-white border border-[#E5E7EB] text-[#64748B] group-hover:text-[#15803D] group-hover:border-[#BBF7D0] transition-colors">
+                    {item.tag}
+                  </span>
+                </div>
+                <h3 className="text-base font-semibold text-[#0F172A] mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-[#475569] leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* LOGGED-IN QUICK-LAUNCH BANNER */}
+        {isLoggedIn && (
+          <section className="pb-20">
+            <div className="rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] border-l-4 border-l-[#15803D] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+              <div>
+                <h3 className="text-xl sm:text-2xl font-bold text-[#0F172A]">
+                  Ready for your next match, {user?.username}?
+                </h3>
+                <p className="text-[#475569] mt-1 text-sm">
+                  Current rating:{' '}
+                  <span className="text-[#15803D] font-mono font-bold tabular-nums">
+                    {rating} ELO
+                  </span>
+                </p>
+              </div>
+              <Link to="/battle/create" className="shrink-0">
+                <Button
+                  variant="primary"
+                  className="px-6 py-3 !bg-[#15803D] hover:!bg-[#166534] !text-white"
+                >
+                  Find a Battle →
+                </Button>
+              </Link>
+            </div>
+          </section>
+        )}
+      </div>
     </div>
   )
 }

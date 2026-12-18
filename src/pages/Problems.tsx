@@ -39,8 +39,8 @@ const Problems = () => {
 
      
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-white mb-1">Problems</h1>
-        <p className="text-gray-400 text-sm">Practice coding problems before your battle</p>
+        <h1 className="text-2xl font-bold text-[#0F172A] mb-1">Problems</h1>
+        <p className="text-[#475569] text-sm">Practice coding problems before your battle</p>
       </div>
 
      
@@ -60,10 +60,10 @@ const Problems = () => {
             <button
               key={d}
               onClick={() => setFilter(d)}
-              className={`px-3 py-2 rounded-lg text-sm font-medium capitalize transition-colors
+              className={`px-3.5 py-2 rounded-lg text-sm font-medium capitalize transition-colors
                 ${filter === d
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-gray-800 text-gray-400 hover:text-gray-100'
+                  ? 'bg-[#16A34A] text-white'
+                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border border-[#E5E7EB]'
                 }`}
             >
               {d}
@@ -76,7 +76,7 @@ const Problems = () => {
       {loading ? (
         <Loader text="Loading problems..." />
       ) : filtered.length === 0 ? (
-        <div className="text-center py-20 text-gray-500">
+        <div className="text-center py-20 text-[#64748B]">
           No problems found.
         </div>
       ) : (

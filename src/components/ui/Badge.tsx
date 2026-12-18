@@ -12,11 +12,11 @@ interface DifficultyBadgeProps {
 
 export const Badge = ({ label, variant = 'default' }: BadgeProps) => {
   const variants = {
-    default: 'bg-gray-800 text-gray-300',
-    success: 'bg-green-900/50 text-green-400',
-    danger: 'bg-red-900/50 text-red-400',
-    warning: 'bg-yellow-900/50 text-yellow-400',
-    info: 'bg-indigo-900/50 text-indigo-400',
+    default: 'bg-gray-100 text-gray-700 border border-gray-200',
+    success: 'bg-green-50 text-green-700 border border-green-200',
+    danger: 'bg-red-50 text-red-700 border border-red-200',
+    warning: 'bg-amber-50 text-amber-800 border border-amber-200',
+    info: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
   }
 
   return (
@@ -28,9 +28,9 @@ export const Badge = ({ label, variant = 'default' }: BadgeProps) => {
 
 export const DifficultyBadge = ({ difficulty }: DifficultyBadgeProps) => {
   const map = {
-    easy: 'bg-green-900/50 text-green-400',
-    medium: 'bg-yellow-900/50 text-yellow-400',
-    hard: 'bg-red-900/50 text-red-400',
+    easy: 'bg-green-50 text-green-700 border border-green-200',
+    medium: 'bg-amber-50 text-amber-700 border border-amber-200',
+    hard: 'bg-red-50 text-red-700 border border-red-200',
   }
 
   return (

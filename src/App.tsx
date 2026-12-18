@@ -16,7 +16,7 @@ import Profile from './pages/Profile'
 const App = () => {
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-gray-950">
+      <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
         <Navbar />
         <Routes>
          

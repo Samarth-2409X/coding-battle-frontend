@@ -206,13 +206,13 @@ const Battle = () => {
 
   if (roomError || !room) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
+      <div className="min-h-[calc(100vh-64px)] bg-[#F8FAFC] flex items-center justify-center px-4">
         <div className="card text-center max-w-sm w-full space-y-4">
           <p className="text-4xl">😕</p>
-          <h2 className="text-lg font-semibold text-white">
+          <h2 className="text-lg font-semibold text-[#0F172A]">
             {roomError || 'Room not found'}
           </h2>
-          <p className="text-gray-400 text-sm">
+          <p className="text-[#475569] text-sm">
             This room may have expired or the code is incorrect.
           </p>
           <Button fullWidth onClick={() => navigate('/battle/create')}>
@@ -226,13 +226,13 @@ const Battle = () => {
   if (winner && showWinnerScreen) {
     const iWon = winner.winnerId === user?._id
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
+      <div className="min-h-[calc(100vh-64px)] bg-[#F8FAFC] flex items-center justify-center px-4">
         <div className="card text-center max-w-md w-full space-y-5">
           <div className="text-6xl">{iWon ? '🏆' : '😔'}</div>
-          <h1 className={`text-3xl font-bold ${iWon ? 'text-yellow-400' : 'text-gray-400'}`}>
+          <h1 className={`text-3xl font-bold ${iWon ? 'text-[#15803D]' : 'text-[#475569]'}`}>
             {iWon ? 'You Won!' : 'You Lost'}
           </h1>
-          <p className="text-gray-400">
+          <p className="text-[#475569]">
             {iWon
               ? 'All test cases accepted! +25 rating points.'
               : `${winner.winnerUsername} solved it first.`}
@@ -250,14 +250,14 @@ const Battle = () => {
 
   if (room.status === 'waiting' || room.status === 'countdown') {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
+      <div className="min-h-[calc(100vh-64px)] bg-[#F8FAFC] flex items-center justify-center px-4">
         <div className="card max-w-md w-full space-y-6">
           <div className="text-center">
-            <p className="text-sm text-gray-400 mb-1">Room Code</p>
-            <p className="text-4xl font-black font-mono text-indigo-400 tracking-widest">
+            <p className="text-sm text-[#475569] mb-1">Room Code</p>
+            <p className="text-4xl font-black font-mono text-[#15803D] tracking-widest">
               {room.roomCode}
             </p>
-            <p className="text-xs text-gray-500 mt-1">Share this with your opponent</p>
+            <p className="text-xs text-[#64748B] mt-1">Share this with your opponent</p>
           </div>
 
           <div className="space-y-2">
@@ -269,8 +269,8 @@ const Battle = () => {
               />
             ))}
             {room.players.length < 2 && (
-              <div className="flex items-center gap-3 px-4 py-3 rounded-lg border border-dashed border-gray-700 text-gray-600 text-sm">
-                <div className="w-8 h-8 rounded-full border-2 border-dashed border-gray-700 flex items-center justify-center text-gray-700">
+              <div className="flex items-center gap-3 px-4 py-3 rounded-lg border border-dashed border-[#CBD5E1] bg-[#F8FAFC] text-[#64748B] text-sm">
+                <div className="w-8 h-8 rounded-full border-2 border-dashed border-[#CBD5E1] flex items-center justify-center text-[#94A3B8]">
                   ?
                 </div>
                 Waiting for opponent...
@@ -280,8 +280,8 @@ const Battle = () => {
 
           {countdown !== null && (
             <div className="text-center">
-              <p className="text-gray-400 text-sm mb-1">Battle starting in</p>
-              <p className="text-6xl font-black text-indigo-400">{countdown}</p>
+              <p className="text-[#475569] text-sm mb-1">Battle starting in</p>
+              <p className="text-6xl font-black text-[#15803D]">{countdown}</p>
             </div>
           )}
 
@@ -292,7 +292,7 @@ const Battle = () => {
           )}
 
           {isReady && room.status === 'waiting' && (
-            <div className="text-center text-green-400 text-sm font-medium">
+            <div className="text-center text-[#15803D] text-sm font-medium">
               ✓ You're ready! Waiting for opponent...
             </div>
           )}
@@ -304,8 +304,8 @@ const Battle = () => {
   const activeRunCase = runResult?.testResults?.[activeCase]
 
   return (
-    <div className="h-[calc(100vh-64px)] flex flex-col">
-      <div className="flex items-center justify-between px-4 py-2 bg-gray-900 border-b border-gray-800 shrink-0">
+    <div className="h-[calc(100vh-64px)] flex flex-col bg-[#F8FAFC]">
+      <div className="flex items-center justify-between px-4 py-2 bg-white border-b border-[#E5E7EB] shrink-0">
         <div className="flex items-center gap-3">
           {room.players.map((player) => (
             <PlayerCard
@@ -325,7 +325,7 @@ const Battle = () => {
             value={myLanguage}
             onChange={(e) => handleLanguageChange(e.target.value as Language)}
             disabled={running || submitting}
-            className="bg-gray-800 border border-gray-700 text-gray-200 text-sm rounded-lg px-3 py-1.5 focus:outline-none"
+            className="bg-white border border-[#E5E7EB] text-[#0F172A] text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#16A34A]"
           >
             {LANGUAGES.map((l) => (
               <option key={l} value={l}>{l}</option>
@@ -353,42 +353,42 @@ const Battle = () => {
       </div>
 
       <div className="flex-1 flex overflow-hidden min-h-0">
-        <div className="w-2/5 border-r border-gray-800 overflow-y-auto">
+        <div className="w-2/5 border-r border-[#E5E7EB] bg-white overflow-y-auto">
           {problem
             ? <ProblemPanel problem={problem} />
-            : <div className="flex items-center justify-center h-full text-gray-500 text-sm">Loading problem...</div>
+            : <div className="flex items-center justify-center h-full text-[#64748B] text-sm">Loading problem...</div>
           }
         </div>
 
-        <div className="flex-1 flex flex-col min-w-0 min-h-0">
+        <div className="flex-1 flex flex-col min-w-0 min-h-0 bg-[#F8FAFC]">
           <div className="flex-1 min-h-0 p-3">
             {problem
               ? <CodeEditor code={myCode} language={myLanguage as Language} onChange={handleCodeChange} />
-              : <div className="h-full flex items-center justify-center text-gray-500 text-sm">Waiting for problem...</div>
+              : <div className="h-full flex items-center justify-center text-[#64748B] text-sm">Waiting for problem...</div>
             }
           </div>
 
           {/* Sample Test Run Console (Private to current player) */}
           {runResult && (
-            <div className="border-t border-gray-800 bg-gray-900 p-4 shrink-0 max-h-64 overflow-y-auto">
+            <div className="border-t border-[#E5E7EB] bg-white p-4 shrink-0 max-h-64 overflow-y-auto">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-3">
                   <span
                     className={`text-sm font-bold capitalize ${
                       runResult.status === 'accepted'
-                        ? 'text-emerald-400'
-                        : 'text-red-400'
+                        ? 'text-[#15803D]'
+                        : 'text-red-600'
                     }`}
                   >
                     {runResult.status === 'accepted'
                       ? '✓ Sample Cases Passed'
                       : `✗ ${runResult.status.replace(/_/g, ' ')}`}
                   </span>
-                  <span className="text-xs text-gray-400 bg-gray-800 px-2 py-0.5 rounded">
+                  <span className="text-xs text-[#475569] bg-[#F8FAFC] border border-[#E5E7EB] px-2 py-0.5 rounded">
                     {runResult.passedTestCases}/{runResult.totalTestCases} sample cases
                   </span>
                   {runResult.executionTime !== undefined && (
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-[#475569]">
                       {Math.round(runResult.executionTime)} ms
                     </span>
                   )}
@@ -396,7 +396,7 @@ const Battle = () => {
 
                 <button
                   onClick={() => setRunResult(null)}
-                  className="text-xs text-gray-400 hover:text-gray-200"
+                  className="text-xs text-[#64748B] hover:text-[#0F172A]"
                 >
                   Close ✕
                 </button>
@@ -409,13 +409,13 @@ const Battle = () => {
                     onClick={() => setActiveCase(i)}
                     className={`flex items-center gap-1.5 text-xs px-2.5 py-1 rounded font-medium transition ${
                       activeCase === i
-                        ? 'bg-gray-800 text-white border border-gray-600'
-                        : 'bg-gray-800/40 text-gray-400 hover:bg-gray-800/70'
+                        ? 'bg-[#F0FDF4] text-[#15803D] border border-[#BBF7D0]'
+                        : 'bg-[#F8FAFC] text-[#475569] hover:bg-gray-100 border border-[#E5E7EB]'
                     }`}
                   >
                     <span
                       className={`w-2 h-2 rounded-full ${
-                        t.passed ? 'bg-green-400' : 'bg-red-400'
+                        t.passed ? 'bg-[#16A34A]' : 'bg-red-500'
                       }`}
                     />
                     Case {i + 1}
@@ -426,28 +426,28 @@ const Battle = () => {
               {activeRunCase && (
                 <div className="grid grid-cols-3 gap-2 text-xs font-mono">
                   <div>
-                    <div className="text-gray-400 font-sans mb-1">Input</div>
-                    <pre className="bg-gray-800/80 border border-gray-700/70 rounded p-2 text-gray-200 overflow-x-auto">
+                    <div className="text-[#475569] font-sans mb-1">Input</div>
+                    <pre className="bg-[#F8FAFC] border border-[#E5E7EB] rounded p-2 text-[#0F172A] overflow-x-auto">
                       {activeRunCase.input}
                     </pre>
                   </div>
                   <div>
-                    <div className="text-gray-400 font-sans mb-1">
+                    <div className="text-[#475569] font-sans mb-1">
                       {activeRunCase.passed ? 'Output' : 'Output / Error'}
                     </div>
                     <pre
                       className={`rounded p-2 border overflow-x-auto whitespace-pre-wrap ${
                         activeRunCase.passed
-                          ? 'bg-gray-800/80 border-gray-700/70 text-gray-200'
-                          : 'bg-red-950/40 border-red-800/60 text-red-300'
+                          ? 'bg-[#F8FAFC] border-[#E5E7EB] text-[#0F172A]'
+                          : 'bg-red-50 border-red-200 text-red-700'
                       }`}
                     >
                       {activeRunCase.actualOutput}
                     </pre>
                   </div>
                   <div>
-                    <div className="text-gray-400 font-sans mb-1">Expected</div>
-                    <pre className="bg-gray-800/80 border border-gray-700/70 rounded p-2 text-green-300 overflow-x-auto whitespace-pre-wrap">
+                    <div className="text-[#475569] font-sans mb-1">Expected</div>
+                    <pre className="bg-[#F0FDF4] border border-[#BBF7D0] rounded p-2 text-[#15803D] overflow-x-auto whitespace-pre-wrap">
                       {activeRunCase.expectedOutput}
                     </pre>
                   </div>
@@ -463,23 +463,23 @@ const Battle = () => {
               <div
                 className={`border-t px-4 py-3 flex items-center justify-between shrink-0 ${
                   submissionResult.status === 'accepted'
-                    ? 'bg-green-900/30 border-green-700'
-                    : 'bg-red-900/30 border-red-800'
+                    ? 'bg-[#F0FDF4] border-[#BBF7D0]'
+                    : 'bg-red-50 border-red-200'
                 }`}
               >
                 <div className="flex items-center gap-4">
                   <span
                     className={`font-bold text-base ${
                       submissionResult.status === 'accepted'
-                        ? 'text-green-400'
-                        : 'text-red-400'
+                        ? 'text-[#15803D]'
+                        : 'text-red-600'
                     }`}
                   >
                     {submissionResult.status === 'accepted'
                       ? '✓ Accepted'
                       : `✗ ${submissionResult.status.replace(/_/g, ' ')}`}
                   </span>
-                  <span className="text-gray-300 text-sm">
+                  <span className="text-[#334155] text-sm">
                     {submissionResult.passedCases}/{submissionResult.total} test cases passed
                   </span>
                 </div>
@@ -487,7 +487,7 @@ const Battle = () => {
                 {winner && !showWinnerScreen && (
                   <button
                     onClick={() => setShowWinnerScreen(true)}
-                    className="text-xs bg-green-600 hover:bg-green-500 text-white px-3 py-1.5 rounded-lg font-medium"
+                    className="text-xs bg-[#15803D] hover:bg-[#166534] text-white px-3 py-1.5 rounded-lg font-medium"
                   >
                     View Match Result →
                   </button>

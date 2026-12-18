@@ -8,10 +8,10 @@ interface PlayerCardProps {
 const PlayerCard = ({ player, isMe }: PlayerCardProps) => {
   
   const statusMap: Record<string, { color: string; label: string }> = {
-    pending:      { color: 'text-gray-400',   label: 'Coding...' },
-    accepted:     { color: 'text-green-400',  label: 'Solved ✓' },
-    wrong_answer: { color: 'text-red-400',    label: 'Wrong Answer' },
-    error:        { color: 'text-yellow-400', label: 'Error' },
+    pending:      { color: 'text-[#64748B]',   label: 'Coding...' },
+    accepted:     { color: 'text-[#15803D]',   label: 'Solved ✓' },
+    wrong_answer: { color: 'text-red-600',     label: 'Wrong Answer' },
+    error:        { color: 'text-amber-700',   label: 'Error' },
   }
 
   const status = statusMap[player.submissionStatus] || statusMap.pending
@@ -19,30 +19,30 @@ const PlayerCard = ({ player, isMe }: PlayerCardProps) => {
   return (
     <div className={`flex items-center gap-3 px-4 py-2.5 rounded-lg border
       ${isMe
-        ? 'bg-indigo-900/30 border-indigo-700'
-        : 'bg-gray-800/50 border-gray-700'
+        ? 'bg-[#F0FDF4] border-[#BBF7D0]'
+        : 'bg-[#F8FAFC] border-[#E5E7EB]'
       }`}
     >
       
       <div className={`w-8 h-8 rounded-full flex items-center justify-center
         font-bold text-sm text-white
-        ${isMe ? 'bg-indigo-600' : 'bg-gray-600'}`}
+        ${isMe ? 'bg-[#15803D]' : 'bg-[#475569]'}`}
       >
         {player.username.charAt(0).toUpperCase()}
       </div>
 
       
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-medium text-gray-100 truncate">
+        <p className="text-sm font-medium text-[#0F172A] truncate">
           {player.username}
-          {isMe && <span className="ml-1.5 text-xs text-indigo-400">(You)</span>}
+          {isMe && <span className="ml-1.5 text-xs font-semibold text-[#15803D]">(You)</span>}
         </p>
         <p className={`text-xs ${status.color}`}>{status.label}</p>
       </div>
 
       
       {player.isReady && player.submissionStatus === 'pending' && (
-        <span className="text-xs bg-green-900/50 text-green-400 px-2 py-0.5 rounded-full">
+        <span className="text-xs bg-[#F0FDF4] text-[#15803D] border border-[#BBF7D0] px-2 py-0.5 rounded-full font-medium">
           Ready
         </span>
       )}

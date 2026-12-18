@@ -19,10 +19,10 @@ const Button = ({
   const base = 'inline-flex items-center justify-center gap-2 font-medium rounded-lg px-4 py-2.5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
 
   const variants = {
-    primary: 'bg-indigo-600 hover:bg-indigo-500 text-white',
-    secondary: 'bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700',
-    danger: 'bg-red-600 hover:bg-red-500 text-white',
-    ghost: 'hover:bg-gray-800 text-gray-400 hover:text-gray-100',
+    primary: 'bg-[#15803D] hover:bg-[#166534] text-white',
+    secondary: 'bg-white hover:bg-[#F8FAFC] text-[#0F172A] border border-[#E5E7EB]',
+    danger: 'bg-red-600 hover:bg-red-700 text-white',
+    ghost: 'hover:bg-[#F1F5F9] text-[#475569] hover:text-[#0F172A]',
   }
 
   return (
@@ -32,7 +32,7 @@ const Button = ({
       {...rest}
     >
       {loading && (
-        <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+        <span className="w-4 h-4 border-2 border-current/30 border-t-current rounded-full animate-spin" />
       )}
       {children}
     </button>

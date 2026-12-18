@@ -116,18 +116,18 @@ const ProblemDetail = () => {
 
   if (loading) return <Loader text="Loading problem..." />
   if (!problem) {
-    return <div className="text-center py-20 text-gray-500">Problem not found.</div>
+    return <div className="text-center py-20 text-[#64748B]">Problem not found.</div>
   }
 
   const activeResult: any = result?.testResults?.[activeCase]
   const isBusy = running || submitting
 
   return (
-    <div className="h-[calc(100vh-64px)] flex flex-col">
+    <div className="h-[calc(100vh-64px)] flex flex-col bg-[#F8FAFC]">
       {/* Top Bar */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-gray-800 bg-gray-900 shrink-0">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-[#E5E7EB] bg-white shrink-0">
         <div className="flex items-center gap-3">
-          <h1 className="font-semibold text-gray-100 text-sm">{problem.title}</h1>
+          <h1 className="font-semibold text-[#0F172A] text-sm">{problem.title}</h1>
           <DifficultyBadge difficulty={problem.difficulty} />
         </div>
 
@@ -136,7 +136,7 @@ const ProblemDetail = () => {
             value={language}
             onChange={(e) => setLanguage(e.target.value as Language)}
             disabled={isBusy}
-            className="bg-gray-800 border border-gray-700 text-gray-200 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-indigo-500"
+            className="bg-white border border-[#E5E7EB] text-[#0F172A] text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#16A34A]"
           >
             {LANGUAGES.map((l) => (
               <option key={l} value={l}>
@@ -168,33 +168,33 @@ const ProblemDetail = () => {
       {/* Main Split View */}
       <div className="flex-1 flex overflow-hidden min-h-0">
         {/* Left Panel: Problem Statement */}
-        <div className="w-2/5 border-r border-gray-800 overflow-y-auto">
+        <div className="w-2/5 border-r border-[#E5E7EB] bg-white overflow-y-auto">
           <ProblemPanel problem={problem} />
         </div>
 
         {/* Right Panel: Monaco Editor + LeetCode Result Console */}
-        <div className="flex-1 flex flex-col min-w-0 min-h-0">
+        <div className="flex-1 flex flex-col min-w-0 min-h-0 bg-[#F8FAFC]">
           <div className="flex-1 min-h-0 p-3">
             <CodeEditor code={code} language={language} onChange={setCode} />
           </div>
 
           {submitError && (
-            <div className="border-t border-red-800 bg-red-950/60 p-4 text-sm text-red-300 shrink-0">
+            <div className="border-t border-red-200 bg-red-50 p-4 text-sm text-red-700 shrink-0">
               {submitError}
             </div>
           )}
 
           {result && (
-            <div className="border-t border-gray-800 bg-gray-900 p-4 shrink-0 max-h-72 overflow-y-auto">
+            <div className="border-t border-[#E5E7EB] bg-white p-4 shrink-0 max-h-72 overflow-y-auto">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-3">
                   <span
                     className={`text-lg font-bold capitalize ${
                       result.status === 'accepted'
                         ? executionMode === 'run'
-                          ? 'text-emerald-400'
-                          : 'text-green-400'
-                        : 'text-red-400'
+                          ? 'text-[#16A34A]'
+                          : 'text-[#15803D]'
+                        : 'text-red-600'
                     }`}
                   >
                     {result.status === 'accepted'
@@ -204,15 +204,15 @@ const ProblemDetail = () => {
                       : result.status.replace(/_/g, ' ')}
                   </span>
 
-                  <span className="text-xs text-gray-400 bg-gray-800 px-2.5 py-1 rounded-md">
+                  <span className="text-xs text-[#475569] bg-[#F8FAFC] border border-[#E5E7EB] px-2.5 py-1 rounded-md">
                     {result.passedTestCases}/{result.totalTestCases}{' '}
                     {executionMode === 'run' ? 'sample' : ''} testcases passed
                   </span>
 
                   {result.executionTime !== undefined && (
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-[#475569]">
                       Runtime:{' '}
-                      <strong className="text-gray-200">
+                      <strong className="text-[#0F172A]">
                         {Math.round(result.executionTime)} ms
                       </strong>
                     </span>
@@ -221,7 +221,7 @@ const ProblemDetail = () => {
 
                 <button
                   onClick={() => setResult(null)}
-                  className="text-xs text-gray-400 hover:text-gray-200"
+                  className="text-xs text-[#64748B] hover:text-[#0F172A]"
                 >
                   Close ✕
                 </button>
@@ -238,13 +238,13 @@ const ProblemDetail = () => {
                           onClick={() => setActiveCase(i)}
                           className={`flex items-center gap-2 text-xs px-3 py-1.5 rounded-lg font-medium transition ${
                             isSelected
-                              ? 'bg-gray-800 text-white border border-gray-600'
-                              : 'bg-gray-800/40 text-gray-400 hover:bg-gray-800/70 border border-transparent'
+                              ? 'bg-[#F0FDF4] text-[#15803D] border border-[#BBF7D0]'
+                              : 'bg-[#F8FAFC] text-[#475569] hover:bg-gray-100 border border-[#E5E7EB]'
                           }`}
                         >
                           <span
                             className={`w-2 h-2 rounded-full ${
-                              t.passed ? 'bg-green-400' : 'bg-red-400'
+                              t.passed ? 'bg-[#16A34A]' : 'bg-red-500'
                             }`}
                           />
                           Case {(t.testCaseIndex ?? i) + 1}
@@ -256,17 +256,17 @@ const ProblemDetail = () => {
                   {activeResult && (
                     <div className="space-y-3 text-xs font-mono">
                       <div>
-                        <div className="text-gray-400 font-sans font-medium mb-1">
+                        <div className="text-[#475569] font-sans font-medium mb-1">
                           Input
                         </div>
-                        <pre className="bg-gray-800/80 border border-gray-700/70 rounded-lg p-2.5 text-gray-200 overflow-x-auto">
+                        <pre className="bg-[#F8FAFC] border border-[#E5E7EB] rounded-lg p-2.5 text-[#0F172A] overflow-x-auto">
                           {activeResult.input}
                         </pre>
                       </div>
 
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <div className="text-gray-400 font-sans font-medium mb-1">
+                          <div className="text-[#475569] font-sans font-medium mb-1">
                             {activeResult.passed
                               ? 'Output'
                               : 'Your Output / Error'}
@@ -274,8 +274,8 @@ const ProblemDetail = () => {
                           <pre
                             className={`rounded-lg p-2.5 border overflow-x-auto whitespace-pre-wrap ${
                               activeResult.passed
-                                ? 'bg-gray-800/80 border-gray-700/70 text-gray-200'
-                                : 'bg-red-950/40 border-red-800/60 text-red-300'
+                                ? 'bg-[#F8FAFC] border-[#E5E7EB] text-[#0F172A]'
+                                : 'bg-red-50 border-red-200 text-red-700'
                             }`}
                           >
                             {activeResult.actualOutput}
@@ -283,10 +283,10 @@ const ProblemDetail = () => {
                         </div>
 
                         <div>
-                          <div className="text-gray-400 font-sans font-medium mb-1">
+                          <div className="text-[#475569] font-sans font-medium mb-1">
                             Expected
                           </div>
-                          <pre className="bg-gray-800/80 border border-gray-700/70 rounded-lg p-2.5 text-green-300 overflow-x-auto whitespace-pre-wrap">
+                          <pre className="bg-[#F0FDF4] border border-[#BBF7D0] rounded-lg p-2.5 text-[#15803D] overflow-x-auto whitespace-pre-wrap">
                             {activeResult.expectedOutput}
                           </pre>
                         </div>

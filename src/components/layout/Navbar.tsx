@@ -26,27 +26,27 @@ const Navbar = () => {
       : location.pathname.startsWith(path)
 
   return (
-    <nav className="sticky top-0 z-40 bg-[#07090f]/80 backdrop-blur-xl border-b border-gray-800/80">
+    <nav className="sticky top-0 z-40 bg-white border-b border-[#E5E7EB]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         {/* Brand Logo */}
         <Link to="/" className="group flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/20 border border-indigo-500/40 flex items-center justify-center shadow-inner shadow-indigo-500/20 group-hover:border-indigo-400 transition-all">
+          <div className="w-9 h-9 rounded-lg bg-[#F0FDF4] border border-[#BBF7D0] flex items-center justify-center group-hover:border-[#16A34A] transition-colors">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="18"
               height="18"
               fill="currentColor"
-              className="text-indigo-400 group-hover:text-cyan-300 group-hover:scale-110 transition-all"
+              className="text-[#15803D] transition-colors"
               viewBox="0 0 16 16"
             >
               <path d="M10.478 1.647a.5.5 0 1 0-.956-.294l-4 13a.5.5 0 0 0 .956.294zM4.854 4.146a.5.5 0 0 1 0 .708L1.707 8l3.147 3.146a.5.5 0 0 1-.708.708l-3.5-3.5a.5.5 0 0 1 0-.708l3.5-3.5a.5.5 0 0 1 .708 0m6.292 0a.5.5 0 0 0 0 .708L14.293 8l-3.147 3.146a.5.5 0 0 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0" />
             </svg>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-lg font-extrabold tracking-tight bg-gradient-to-r from-white via-gray-100 to-indigo-300 bg-clip-text text-transparent">
+            <span className="text-lg font-bold tracking-tight text-[#0F172A]">
               CodeClash
             </span>
-            <span className="hidden sm:inline-block text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/25">
+            <span className="hidden sm:inline-block text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#F8FAFC] text-[#475569] border border-[#E5E7EB]">
               ARENA
             </span>
           </div>
@@ -54,21 +54,21 @@ const Navbar = () => {
 
         {/* Center Segmented Navigation Pill */}
         {isLoggedIn && (
-          <div className="hidden md:flex items-center gap-1 p-1 rounded-xl bg-gray-900/90 border border-gray-800/90">
+          <div className="hidden md:flex items-center gap-1 p-1 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB]">
             {navItems.map((item) => {
               const active = isActive(item.path)
               return (
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2 ${
+                  className={`px-3.5 py-1.5 rounded-md text-sm font-medium transition-colors flex items-center gap-2 ${
                     active
-                      ? 'bg-indigo-600/20 text-white border border-indigo-500/40 shadow-sm shadow-indigo-500/10'
-                      : 'text-gray-400 hover:text-gray-100 hover:bg-gray-800/60 border border-transparent'
+                      ? 'bg-white text-[#15803D] border border-[#E5E7EB] shadow-sm'
+                      : 'text-[#475569] hover:text-[#0F172A] hover:bg-white/60 border border-transparent'
                   }`}
                 >
                   {item.live && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
                   )}
                   <span>{item.label}</span>
                 </Link>
@@ -78,20 +78,20 @@ const Navbar = () => {
         )}
 
         {/* Right Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           {isLoggedIn ? (
             <>
               <Link
                 to="/profile"
-                className="group flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full bg-gray-900/90 hover:bg-gray-800/90 border border-gray-800 hover:border-indigo-500/40 transition-all"
+                className="group flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E5E7EB] hover:border-[#16A34A]/50 transition-colors"
               >
-                <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold text-xs shadow-md shadow-indigo-500/20">
+                <div className="w-7 h-7 rounded-full bg-[#15803D] flex items-center justify-center text-white font-semibold text-xs">
                   {user?.username?.charAt(0).toUpperCase()}
                 </div>
-                <span className="hidden sm:block text-sm font-medium text-gray-200 group-hover:text-white">
+                <span className="hidden sm:block text-sm font-medium text-[#0F172A]">
                   {user?.username}
                 </span>
-                <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded-full bg-[#F0FDF4] text-[#15803D] border border-[#BBF7D0]">
                   {user?.stats?.rating ?? 1000} ELO
                 </span>
               </Link>
@@ -99,7 +99,7 @@ const Navbar = () => {
               <Button
                 variant="ghost"
                 onClick={handleLogout}
-                className="text-xs text-gray-400 hover:text-rose-300 hover:bg-rose-950/30 border border-transparent hover:border-rose-500/30 px-3 py-1.5 rounded-lg transition-all"
+                className="text-xs !text-[#475569] hover:!text-red-700 hover:!bg-red-50 border border-transparent hover:border-red-200 px-3 py-1.5 rounded-lg transition-colors"
               >
                 Logout
               </Button>
@@ -107,14 +107,17 @@ const Navbar = () => {
           ) : (
             <>
               <Link to="/login">
-                <Button variant="ghost" className="text-sm">
+                <Button
+                  variant="ghost"
+                  className="text-sm !text-[#0F172A] hover:!bg-[#F8FAFC]"
+                >
                   Login
                 </Button>
               </Link>
               <Link to="/register">
                 <Button
                   variant="primary"
-                  className="text-sm shadow-lg shadow-indigo-600/25"
+                  className="text-sm !bg-[#15803D] hover:!bg-[#166534] !text-white"
                 >
                   Register
                 </Button>
@@ -126,7 +129,7 @@ const Navbar = () => {
 
       {/* Mobile Navigation Strip */}
       {isLoggedIn && (
-        <div className="flex md:hidden items-center justify-around border-t border-gray-800/80 bg-[#07090f]/95 px-2 py-1.5 text-xs font-medium">
+        <div className="flex md:hidden items-center justify-around border-t border-[#E5E7EB] bg-white px-2 py-1.5 text-xs font-medium">
           {navItems.map((item) => {
             const active = isActive(item.path)
             return (
@@ -134,11 +137,13 @@ const Navbar = () => {
                 key={item.path}
                 to={item.path}
                 className={`px-3 py-1 rounded-md flex items-center gap-1.5 ${
-                  active ? 'bg-indigo-600/20 text-indigo-300' : 'text-gray-400'
+                  active
+                    ? 'bg-[#F0FDF4] text-[#15803D] font-semibold'
+                    : 'text-[#475569]'
                 }`}
               >
                 {item.live && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
                 )}
                 <span>{item.label}</span>
               </Link>

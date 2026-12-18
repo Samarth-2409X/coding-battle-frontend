@@ -41,17 +41,17 @@ const Register = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
+    <div className="min-h-[calc(100vh-64px)] bg-[#F8FAFC] flex items-center justify-center px-4">
       <div className="w-full max-w-md">
 
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-white mb-2">Create account</h1>
-          <p className="text-gray-400">Join CodeBattle and start competing</p>
+          <h1 className="text-3xl font-bold text-[#0F172A] mb-2">Create account</h1>
+          <p className="text-[#475569]">Join CodeBattle and start competing</p>
         </div>
 
         <div className="card space-y-5">
           {error && (
-            <div className="bg-red-900/30 border border-red-700 text-red-400 text-sm px-4 py-3 rounded-lg">
+            <div className="bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3 rounded-lg">
               {error}
             </div>
           )}
@@ -86,9 +86,9 @@ const Register = () => {
             </Button>
           </form>
 
-          <p className="text-center text-sm text-gray-400">
+          <p className="text-center text-sm text-[#475569]">
             Already have an account?{' '}
-            <Link to="/login" className="text-indigo-400 hover:text-indigo-300">
+            <Link to="/login" className="text-[#15803D] hover:text-[#166534] font-medium">
               Login
             </Link>
           </p>

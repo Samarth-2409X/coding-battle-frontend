@@ -39,7 +39,7 @@ const Timer = ({ startedAt, timeLimit, onExpire }: TimerProps) => {
 
   return (
     <div className={`flex items-center gap-1.5 font-mono font-bold text-lg
-      ${isVeryLow ? 'text-red-400 animate-pulse' : isLow ? 'text-yellow-400' : 'text-green-400'}`}
+      ${isVeryLow ? 'text-red-600 animate-pulse' : isLow ? 'text-amber-600' : 'text-[#15803D]'}`}
     >
       <span>⏱</span>
       <span>

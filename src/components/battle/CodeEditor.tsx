@@ -18,13 +18,13 @@ const MONACO_LANG: Record<Language, string> = {
 
 const CodeEditor = ({ code, language, onChange, readOnly = false }: CodeEditorProps) => {
   return (
-    <div className="h-full rounded-lg overflow-hidden border border-gray-700">
+    <div className="h-full rounded-lg overflow-hidden border border-[#E5E7EB] bg-white">
       <Editor
         height="100%"
         language={MONACO_LANG[language]}
         value={code}
         onChange={(val) => onChange(val || '')}
-        theme="vs-dark"
+        theme="light"
         options={{
           fontSize: 14,
           fontFamily: '"Fira Code", "Cascadia Code", monospace',
